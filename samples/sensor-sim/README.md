@@ -71,7 +71,7 @@ npm ci
 npm test
 ```
 
-The image, from the repository root (linux/amd64, runs as user 10001 on a read-only root):
+The image, from the repository root (`linux/amd64` or `linux/arm64`, runs as user 10001 on a read-only root):
 
 ```sh
 docker build --platform linux/amd64 -f samples/sensor-sim/Dockerfile -t sensor-sim .

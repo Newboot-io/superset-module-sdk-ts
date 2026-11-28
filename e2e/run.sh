@@ -133,9 +133,9 @@ docker build -q --label "$LABEL" -t "$CHECKER_IMAGE" - >/dev/null <<EOF
 FROM $PYTHON_IMAGE
 RUN pip install --no-cache-dir paho-mqtt==2.1.0
 EOF
-docker build -q --platform linux/amd64 --label "$LABEL" -t "$MODULE_IMAGE" \
+docker build -q --label "$LABEL" -t "$MODULE_IMAGE" \
   -f "$ROOT/examples/minimal/Dockerfile" "$ROOT" >/dev/null
-docker build -q --platform linux/amd64 --label "$LABEL" -t "$SENSOR_SIM_IMAGE" \
+docker build -q --label "$LABEL" -t "$SENSOR_SIM_IMAGE" \
   -f "$ROOT/samples/sensor-sim/Dockerfile" "$ROOT" >/dev/null
 
 docker network create --internal --label "$LABEL" "$NETWORK" >/dev/null
