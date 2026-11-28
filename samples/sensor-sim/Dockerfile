@@ -1,6 +1,7 @@
 # The sensor-sim sample module. Build from the repository root:
 #   docker build --platform linux/amd64 -f samples/sensor-sim/Dockerfile -t sensor-sim .
-FROM --platform=linux/amd64 node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS build
+# (or --platform linux/arm64, or docker buildx build --platform linux/amd64,linux/arm64)
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS build
 WORKDIR /sdk
 COPY package.json package-lock.json tsconfig.json ./
 COPY src ./src
@@ -14,7 +15,7 @@ RUN npm ci --no-audit --no-fund && npm run build
 RUN npm prune --omit=dev && cd /sdk && npm prune --omit=dev --ignore-scripts
 
 # Newboot runs the module as uid 10001 on a read-only file system.
-FROM --platform=linux/amd64 node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914
+FROM node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914
 WORKDIR /sdk
 COPY --from=build /sdk/package.json ./
 COPY --from=build /sdk/dist ./dist

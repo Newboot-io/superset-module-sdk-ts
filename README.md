@@ -87,7 +87,7 @@ checks its secrets at start and closes on `SIGTERM`. Build its image from the re
 docker build --platform linux/amd64 -f examples/minimal/Dockerfile -t my-module .
 ```
 
-The image follows what Newboot requires: linux/amd64, runs as user 10001, works on a read-only
+The image follows what Newboot requires: supports `linux/amd64` and `linux/arm64` (pass `--platform linux/arm64` or build a multi-arch index with `docker buildx build --platform linux/amd64,linux/arm64`), runs as user 10001, works on a read-only
 root file system (nothing is written to disk), keeps the system certificate bundle.
 
 ## Sample module
